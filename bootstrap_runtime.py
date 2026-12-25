@@ -11,7 +11,7 @@ from runtime_setup import LOCK, install_components, sha
 from workdir import scratch_directory
 
 BOOT_PYTHON = ROOT / "bootstrap" / "python"
-RUNTIME_MANIFEST = "YuaMotion-runtime.sha256"
+RUNTIME_MANIFEST = "LumioFrame-runtime.sha256"
 
 
 def provision():
@@ -19,7 +19,7 @@ def provision():
         raise ValueError("Windows x64 is required")
     verified = verify_entries(ROOT / "SHA256SUMS.txt")
     if LOCK not in verified or BOOT_PYTHON / "python.exe" not in verified:
-        raise ValueError("This is not a verified YuaMotion portable archive")
+        raise ValueError("This is not a verified LumioFrame portable archive")
     if R.exists():
         raise ValueError(
             "Existing runtime will not be overwritten. Use a fresh extraction folder."
@@ -49,4 +49,4 @@ if __name__ == "__main__":
     try:
         provision()
     except (OSError, ValueError, KeyError, RuntimeError, tarfile.TarError) as exc:
-        sys.exit(f"YuaMotion: {exc}")
+        sys.exit(f"LumioFrame: {exc}")

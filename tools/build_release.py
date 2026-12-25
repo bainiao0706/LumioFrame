@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "YuaMotion-Windows-x64"
+NAME = "LumioFrame-Windows-x64"
 # Only these files may accompany the pinned runtime into a public archive.
 FILES = (
     "README.md",
@@ -23,24 +23,28 @@ FILES = (
     "tools/build_release.py",
     "tools/runtime.sha256",
     "tests/test_toolkit.py",
-    "yua-motion/SKILL.md",
-    "yua-motion/agents/openai.yaml",
-    "yua-motion/references/environment.md",
-    "yua-motion/references/animation.md",
-    "yua-motion/references/checks.md",
-    "yua-motion/references/flow-mcp.md",
-    "yua-motion/references/separation.md",
-    "yua-motion/scripts/run.py",
-    "yua-motion/scripts/workdir.py",
-    "yua-motion/scripts/setup.ps1",
-    "yua-motion/scripts/runtime_setup.py",
-    "yua-motion/scripts/upstream-lock.json",
-    "yua-motion/scripts/inspect_psd.py",
-    "yua-motion/scripts/motion_lab.py",
-    "yua-motion/scripts/reference.py",
-    "yua-motion/scripts/inspect_rig.py",
-    "yua-motion/scripts/check_loop.py",
-    "yua-motion/scripts/render_loop.py",
+    "tests/test_muse_flow.py",
+    "lumio-frame/MODIFICATIONS.md",
+    "lumio-frame/SKILL.md",
+    "lumio-frame/agents/openai.yaml",
+    "lumio-frame/references/environment.md",
+    "lumio-frame/references/animation.md",
+    "lumio-frame/references/checks.md",
+    "lumio-frame/references/muse-flow.md",
+    "lumio-frame/scripts/muse_flow.py",
+    "lumio-frame/references/flow-mcp.md",
+    "lumio-frame/references/separation.md",
+    "lumio-frame/scripts/run.py",
+    "lumio-frame/scripts/workdir.py",
+    "lumio-frame/scripts/setup.ps1",
+    "lumio-frame/scripts/runtime_setup.py",
+    "lumio-frame/scripts/upstream-lock.json",
+    "lumio-frame/scripts/inspect_psd.py",
+    "lumio-frame/scripts/motion_lab.py",
+    "lumio-frame/scripts/reference.py",
+    "lumio-frame/scripts/inspect_rig.py",
+    "lumio-frame/scripts/check_loop.py",
+    "lumio-frame/scripts/render_loop.py",
 )
 
 
@@ -54,7 +58,7 @@ def inventory(paths):
 
 
 def build(runtime, out):
-    sys.path.insert(0, str(ROOT / "yua-motion/scripts"))
+    sys.path.insert(0, str(ROOT / "lumio-frame/scripts"))
     from workdir import scratch_directory
 
     runtime = runtime.resolve(strict=True)

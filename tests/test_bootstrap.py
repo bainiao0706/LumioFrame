@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "yua-motion/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lumio-frame/scripts"))
 from runtime_setup import public_url, relative, untar_mcp, unzip
 from workdir import scratch_directory
 

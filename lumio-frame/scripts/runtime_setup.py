@@ -40,7 +40,7 @@ def public_url(url):
 
 def fetch(item, destination):
     public_url(item["url"])
-    cache = os.environ.get("YUAMOTION_CACHE")
+    cache = os.environ.get("LUMIOFRAME_CACHE")
     if cache:
         folder = Path(cache)
         if (
@@ -49,7 +49,7 @@ def fetch(item, destination):
             or item["name"] in {".", ".."}
         ):
             raise ValueError(
-                "Use an absolute YUAMOTION_CACHE directory and a plain filename"
+                "Use an absolute LUMIOFRAME_CACHE directory and a plain filename"
             )
         cached = folder / item["name"]
         if cached.is_file():
@@ -59,7 +59,7 @@ def fetch(item, destination):
                 raise ValueError(f"SHA-256 mismatch in cache: {cached}")
             return
     with urlopen(
-        Request(item["url"], headers={"User-Agent": "YuaMotion-Windows"}), timeout=90
+        Request(item["url"], headers={"User-Agent": "LumioFrame-Windows"}), timeout=90
     ) as src:
         public_url(src.geturl())
         with destination.open("xb") as out:

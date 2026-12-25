@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "yua-motion/scripts"))
+sys.path.insert(0, str(ROOT / "lumio-frame/scripts"))
 from workdir import scratch_directory
 
 
@@ -22,11 +22,11 @@ class InstallerTests(unittest.TestCase):
         self.home = self.root.parent / "codex-home"
         self.home.mkdir()
         self.config = self.home / "config.toml"
-        self.installed = self.home / "skills/yua-motion"
-        self.skill = self.root / "yua-motion"
+        self.installed = self.home / "skills/lumio-frame"
+        self.skill = self.root / "lumio-frame"
         self.skill.mkdir(parents=True)
         shutil.copy2(ROOT / "toolkit.py", self.root / "toolkit.py")
-        shutil.copy2(ROOT / "yua-motion/SKILL.md", self.skill / "SKILL.md")
+        shutil.copy2(ROOT / "lumio-frame/SKILL.md", self.skill / "SKILL.md")
         for name in (
             "node/node.exe",
             "zipzi_tools/editor/lib/app/zipzi-editor.exe",
@@ -98,7 +98,7 @@ class DocumentationTests(unittest.TestCase):
         files = [
             *ROOT.glob("*.md"),
             *(ROOT / "docs").rglob("*.md"),
-            *(ROOT / "yua-motion").rglob("*.md"),
+            *(ROOT / "lumio-frame").rglob("*.md"),
         ]
         for file in files:
             for link in re.findall(r"\]\(([^)]+)\)", file.read_text(encoding="utf8")):

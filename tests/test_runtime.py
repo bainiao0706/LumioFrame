@@ -11,7 +11,7 @@ from pathlib import Path
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "yua-motion/scripts"
+SCRIPTS = ROOT / "lumio-frame/scripts"
 sys.path.insert(0, str(SCRIPTS))
 from workdir import scratch_directory
 
@@ -142,7 +142,7 @@ class RuntimeTests(unittest.TestCase):
             "video", self.movie.name, "--fps", "30", "--seconds", "1", expect=1
         )
         self.assertFalse(wrong["timing_matches"])
-        self.assertFalse(list(self.work.glob(".yuamotion-*")))
+        self.assertFalse(list(self.work.glob(".lumioframe-*")))
 
     def test_audit_copy(self):
         make_loop(self.project, ["loop"])

@@ -1,4 +1,4 @@
-"""YuaMotion toolkit for Windows x64. Use the bundled interpreter with -B -X utf8."""
+"""LumioFrame toolkit for Windows x64. Use the bundled interpreter with -B -X utf8."""
 
 import argparse
 import hashlib
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 R = ROOT / "runtime"
-SKILL = ROOT / "yua-motion"
+SKILL = ROOT / "lumio-frame"
 NODE = R / "node/node.exe"
 MCP = R / "chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js"
 EDITOR = R / "zipzi_tools/editor/lib/app/zipzi-editor.exe"
@@ -114,7 +114,7 @@ def rpc_check(browser, emit):
             {
                 "protocolVersion": "2025-06-18",
                 "capabilities": {},
-                "clientInfo": {"name": "yuamotion-env", "version": "1.0"},
+                "clientInfo": {"name": "lumioframe-env", "version": "1.0"},
             },
         )
         call(None, "notifications/initialized", {})
@@ -333,7 +333,7 @@ def verify():
         ROOT / "bootstrap_runtime.py" in verified
         and ROOT / "bootstrap/python/python.exe" in verified
     ):
-        verified |= verify_entries(R / "YuaMotion-runtime.sha256", within=R)
+        verified |= verify_entries(R / "LumioFrame-runtime.sha256", within=R)
     missing = {SKILL / "SKILL.md", NODE, MCP, EDITOR} - verified
     if missing:
         raise RuntimeError("校验清单缺少必需组件")
@@ -354,7 +354,7 @@ def standalone_files():
 
     files = {}
     for name in FILES:
-        if not name.startswith("yua-motion/") and name != "LICENSE":
+        if not name.startswith("lumio-frame/") and name != "LICENSE":
             continue
         path = ROOT / name
         if not path.is_file() or path.resolve() != path:
@@ -386,7 +386,7 @@ def install(skill_only=False):
         if path.resolve() != path or (path.exists() and not path.is_file()):
             raise ValueError(f"安装目标存在链接或非文件，请检查 {path}")
     backups = (
-        HOME / "backups" / ("yua-motion-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+        HOME / "backups" / ("lumio-frame-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
     )
 
     def save(path, data):
@@ -423,7 +423,7 @@ def install(skill_only=False):
     print("技能已安装到", target)
     if not skill_only:
         print("请保留工具包的当前位置。")
-    print("重新打开 Codex 会话后使用 $yua-motion。")
+    print("重新打开 Codex 会话后使用 $lumio-frame。")
 
 
 if __name__ == "__main__":
@@ -444,4 +444,4 @@ if __name__ == "__main__":
         else:
             print(config_text())
     except (OSError, ValueError, RuntimeError) as exc:
-        sys.exit(f"YuaMotion · {exc}")
+        sys.exit(f"LumioFrame · {exc}")

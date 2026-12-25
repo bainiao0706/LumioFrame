@@ -1,6 +1,6 @@
 @echo off
 if not exist "%~dp0runtime\python\python.exe" (
-  echo YuaMotion - Extract the portable ZIP and run the installation command first.
+  echo LumioFrame - Extract the portable ZIP and run the installation command first.
   pause
   exit /b 1
 )

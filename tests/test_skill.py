@@ -11,7 +11,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "yua-motion/scripts"))
+sys.path.insert(0, str(ROOT / "lumio-frame/scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
 import run
 import runtime_setup
@@ -23,7 +23,7 @@ class StandaloneTests(unittest.TestCase):
     def setUp(self):
         temp = self.enterContext(scratch_directory())
         self.home = temp / "测试 & home"
-        self.skill = self.home / "skills/yua-motion"
+        self.skill = self.home / "skills/lumio-frame"
         self.skill.mkdir(parents=True)
 
     def test_skill_archive(self):
@@ -36,8 +36,8 @@ class StandaloneTests(unittest.TestCase):
             self.assertIsNone(z.testzip())
             z.extractall(self.home / "skills")
         expected = {
-            p.relative_to(ROOT / "yua-motion")
-            for p in (ROOT / "yua-motion").rglob("*")
+            p.relative_to(ROOT / "lumio-frame")
+            for p in (ROOT / "lumio-frame").rglob("*")
             if p.suffix in {".py", ".json", ".yaml", ".md", ".ps1"}
         }
         actual = {
@@ -47,7 +47,7 @@ class StandaloneTests(unittest.TestCase):
         for path in expected:
             self.assertEqual(
                 (self.skill / path).read_bytes(),
-                (ROOT / "yua-motion" / path).read_bytes(),
+                (ROOT / "lumio-frame" / path).read_bytes(),
             )
         self.assertFalse((self.skill / "runtime-root.txt").exists())
         process = subprocess.run(
@@ -128,7 +128,7 @@ class StandaloneTests(unittest.TestCase):
             "sha256": hashlib.sha256(b"release").hexdigest(),
         }
         with (
-            patch.dict(os.environ, YUAMOTION_CACHE=str(cache)),
+            patch.dict(os.environ, LUMIOFRAME_CACHE=str(cache)),
             patch.object(runtime_setup, "urlopen") as open_url,
         ):
             source = open_url.return_value.__enter__.return_value
@@ -143,7 +143,7 @@ class StandaloneTests(unittest.TestCase):
             open_url.assert_called_once()
 
     def test_discovery_and_stale_marker(self):
-        local = self.home / "toolkits/yua-motion"
+        local = self.home / "toolkits/lumio-frame"
         old = self.home / "toolkits/zipzi-live-art"
         kit = self.home / "portable"
 
@@ -157,7 +157,7 @@ class StandaloneTests(unittest.TestCase):
             marker = self.skill / "runtime-root.txt"
             marker.write_text(str(kit), encoding="utf8")
             self.assertEqual(run.interpreter(), Path(sys.executable))
-            for root in (old, local, kit):
+            for root in (old, self.home / "toolkits/yua-motion", local, kit):
                 expected = add(root)
                 self.assertEqual(run.interpreter(), expected)
 

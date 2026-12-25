@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from build_release import FILES, NAME, ROOT, digest, inventory
 
-sys.path.insert(0, str(ROOT / "yua-motion/scripts"))
+sys.path.insert(0, str(ROOT / "lumio-frame/scripts"))
 from runtime_setup import LOCK, fetch, unzip
 from workdir import scratch_directory
 
@@ -17,14 +17,14 @@ from workdir import scratch_directory
 def build_skill(out):
     """Package only the discoverable skill, without local settings or runtime."""
     out.mkdir(parents=True, exist_ok=True)
-    result = out / "yua-motion.zip"
+    result = out / "lumio-frame.zip"
     with scratch_directory(out) as tmp:
         archive = tmp / result.name
         with ZipFile(archive, "w", ZIP_DEFLATED) as z:
             for name in FILES:
-                if name.startswith("yua-motion/"):
+                if name.startswith("lumio-frame/"):
                     z.write(ROOT / name, name)
-            z.write(ROOT / "LICENSE", "yua-motion/LICENSE")
+            z.write(ROOT / "LICENSE", "lumio-frame/LICENSE")
         archive.replace(result)
     result.with_suffix(".zip.sha256").write_text(
         f"{digest(result)}  {result.name}\n", encoding="ascii", newline="\n"

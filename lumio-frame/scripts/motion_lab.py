@@ -300,7 +300,7 @@ def edit(model, changes, path):
     s, m = model[:2]
     channels = replace(m.skeletal.channels, scalars=tuple(changes))
     updated = replace(m, skeletal=replace(m.skeletal, channels=channels))
-    with s.draft("YuaMotion | verified motion") as d:
+    with s.draft("LumioFrame | verified motion") as d:
         d.apply(v.CommandPutMotion(value=updated))
     with s.save(path) as job:
         if not job.wait(timeout=180)["published"]:

@@ -1,9 +1,9 @@
 ---
-name: yua-motion
-description: 在 Codex 中直接制作或返修动态立绘、循环壁纸和参考片动作。从立绘拆图、分层 PSD 或已有 Zipzi 工程接续，完成骨骼网格、物理、循环检查和导出。支持按需用 Google Flow 拆图。
+name: lumio-frame
+description: 在 Meta Muse 或 Codex 中直接制作或返修动态立绘、循环壁纸和参考片动作。从立绘拆图、分层 PSD 或已有 Zipzi 工程接续，完成骨骼网格、物理、循环检查和导出。支持按需用 Google Flow 拆图。
 ---
 
-# YuaMotion
+# LumioFrame · 流光帧
 
 ## 从当前对话开工
 
@@ -21,7 +21,9 @@ description: 在 Codex 中直接制作或返修动态立绘、循环壁纸和参
 | 只导出或验循环 | 用 `run.py render … --verify` 另存并复核单轮。已有视频直接用 `run.py video` 测量。报告整段静止时核查绑定和取景 |
 | 参考视频 | 先按时间戳拆解动作，再从现有素材所在阶段开始，先验证最难的一拍 |
 
-默认由当前会话执行。只在确需线上拆图且用户授权了相应素材和消耗时，按 [Chrome 与 Flow 操作步骤](references/flow-mcp.md) 通过 Chrome DevTools MCP 使用 Google Flow 的 Nano Banana 3。授权不清时先做本地工作，提交前确认范围。已有合格图层、只做规划或用户指定本地处理时不上传。中断续作先核对项目卡片，避免重复扣费。缺少登录或 MCP 时说明受阻步骤，不擅自切换服务。
+**Meta Muse 在线拆图先读 [Muse 直控 Flow 与 Gemini 审图](references/muse-flow.md)**。默认由 Muse 操作 Google Flow、下载并记录费用，Gemini 只分析、写提示词和对照审图。返修使用新提示词和剩余额度。Gemini Agent 操作 Flow 仅作备用，须在本轮锁定前选定。两条路线都按该指南执行，跳过下文的直接 MCP 和普通交接规则。只要求交接时不发送。
+
+其他情况下默认由当前会话执行。只在确需线上拆图且用户授权了相应素材和消耗时，按 [Chrome 与 Flow 操作步骤](references/flow-mcp.md) 通过 Chrome DevTools MCP 使用 Google Flow 的 Nano Banana 3。授权不清时先做本地工作，提交前确认范围。已有合格图层、只做规划或用户指定本地处理时不上传。中断续作先核对项目卡片，避免重复扣费。缺少登录或 MCP 时说明受阻步骤，不擅自切换服务。
 
 明确要求其他工具拆图时，按 [跨工具交接](references/separation.md) 整理独立说明，写明素材版本、完成进度、待修件和交回路径，不代发或重复提交。接收方直接完成所分配的步骤。
 
@@ -41,7 +43,7 @@ description: 在 Codex 中直接制作或返修动态立绘、循环壁纸和参
 
 按需记录时间或相位、运动部件、相对谁动、支点、最大姿态、露出的底图、可见线条归属、处理方式。相对位置不变就合层，只有软形变先试网格，独立遮挡或转轴才拆，轮廓或表情突变用差分。正面与侧面轮廓变化很大时各做一套。不要给每个角色套固定层数。
 
-- 拆图、审 PSD、修重影或补图时读 [拆图与返修](references/separation.md)。实际生成与局部重拆使用 [Chrome 与 Flow 操作步骤](references/flow-mcp.md)，只处理缺失或验收失败的部件。能直接使用现有合格图层时跳过生成。
+- 拆图、审 PSD、修重影或补图时读 [拆图与返修](references/separation.md)。非 Muse 直接生成与局部重拆使用 [Chrome 与 Flow 操作步骤](references/flow-mcp.md)，只处理缺失或验收失败的部件。能直接使用现有合格图层时跳过生成。
 - 用户要求检查变形、保护部件、精简关键帧、追踪参考动作或按基准返修时，按[动作验收和返修](references/checks.md#动作验收和返修)调用 motion 或 reference。仅检查时不改工程。改动后回读副本并对照同规格渲染，说明峰值部件、帧号和误差单位。视频追踪结果需对照原画复核。
 - 要实际检查文件或定位本机脚本，读 [本机工具与实测](references/checks.md)。PSD 先重读并重合成，隐藏相邻层及转动后再判断。静止都不对，先修图层或层序。
 

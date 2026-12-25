@@ -12,14 +12,14 @@ from uuid import uuid4
 def scratch_directory(parent=None):
     """Keep the parent's Windows ACL so the Codex workspace token can use the copy."""
     if os.name != "nt":
-        with tempfile.TemporaryDirectory(prefix="yuamotion-", dir=parent) as tmp:
+        with tempfile.TemporaryDirectory(prefix="lumioframe-", dir=parent) as tmp:
             yield Path(tmp)
         return
 
     # CPython's Windows mkdir(0o700) restricts access to the owner and admins.
     # A restricted token can then lose access even to a directory it just made.
     base = Path(parent or tempfile.gettempdir()).resolve(strict=True)
-    path = base / (".yuamotion-" + uuid4().hex)
+    path = base / (".lumioframe-" + uuid4().hex)
     path.mkdir()
     try:
         yield path

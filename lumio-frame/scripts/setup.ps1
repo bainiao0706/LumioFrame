@@ -1,11 +1,14 @@
 # Windows fallback for Codex hosts without a usable Python installation.
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitOperatingSystem) {
-    throw 'YuaMotion requires Windows x64.'
+    throw 'LumioFrame requires Windows x64.'
 }
 
 $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$engine = Join-Path $codexHome 'toolkits/yua-motion/runtime/python/python.exe'
+$engine = Join-Path $codexHome 'toolkits/lumio-frame/runtime/python/python.exe'
+if (!(Test-Path -LiteralPath $engine -PathType Leaf)) {
+    $engine = Join-Path $codexHome 'toolkits/yua-motion/runtime/python/python.exe'
+}
 $runner = Join-Path $PSScriptRoot 'run.py'
 if (Test-Path -LiteralPath $engine -PathType Leaf) {
     & $engine -B -X utf8 $runner doctor
@@ -21,15 +24,15 @@ if ($python.Count -ne 1 -or $python[0].name -notmatch '^python-[0-9.]+-embed-amd
     throw 'Invalid Python lock entry.'
 }
 $item = $python[0]
-$previous = $env:YUAMOTION_CACHE
+$previous = $env:LUMIOFRAME_CACHE
 $base = (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path
-$id = 'yuamotion-' + [guid]::NewGuid().ToString('N')
+$id = 'lumioframe-' + [guid]::NewGuid().ToString('N')
 $work = Join-Path $base $id
 New-Item -ItemType Directory -Path $work | Out-Null
 try {
-    if (!$previous) { $env:YUAMOTION_CACHE = $work }
-    if (![IO.Path]::IsPathRooted($env:YUAMOTION_CACHE)) { throw 'YUAMOTION_CACHE must be absolute.' }
-    $cache = [IO.Directory]::CreateDirectory($env:YUAMOTION_CACHE).FullName
+    if (!$previous) { $env:LUMIOFRAME_CACHE = $work }
+    if (![IO.Path]::IsPathRooted($env:LUMIOFRAME_CACHE)) { throw 'LUMIOFRAME_CACHE must be absolute.' }
+    $cache = [IO.Directory]::CreateDirectory($env:LUMIOFRAME_CACHE).FullName
     $cached = Join-Path $cache $item.name
     $archive = Join-Path $work 'bootstrap.zip'
     if (Test-Path -LiteralPath $cached -PathType Leaf) {
@@ -46,7 +49,7 @@ try {
     & (Join-Path $boot 'python.exe') -I -B -X utf8 $runner setup
     if ($LASTEXITCODE) { throw 'Local engine setup failed.' }
 } finally {
-    $env:YUAMOTION_CACHE = $previous
+    $env:LUMIOFRAME_CACHE = $previous
     $folder = Get-Item -LiteralPath $work
     if ($folder.Parent.FullName -eq $base.TrimEnd('\') -and $folder.Name -eq $id -and
         !($folder.Attributes -band [IO.FileAttributes]::ReparsePoint)) {

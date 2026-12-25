@@ -16,7 +16,7 @@ if not exist "%~dp0runtime\python\python.exe" (
 goto :result
 
 :skill_only
-echo YuaMotion - Installing only the Codex skill from source. Requires Python 3.11+.
+echo LumioFrame - Installing only the Codex skill from source. Requires Python 3.11+.
 python -B -X utf8 "%~dp0toolkit.py" install-skill
 
 :result

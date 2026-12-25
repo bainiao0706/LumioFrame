@@ -8,16 +8,16 @@
 
 ## 独立技能与源码
 
-1. 用可用的 Python 3.11+ 执行 `python -B -X utf8 "<技能目录>/scripts/run.py" doctor`。启动器依次查找技能旁的 `runtime-root.txt` 指向的便携包、仓库自带运行时、`CODEX_HOME/toolkits/yua-motion`、`CODEX_HOME/toolkits/zipzi-live-art`，最后使用启动它的解释器。`CODEX_HOME` 默认是 `~/.codex`。没有系统 Python 时，直接使用上述位置的 `runtime/python/python.exe` 启动脚本。
+1. 用可用的 Python 3.11+ 执行 `python -B -X utf8 "<技能目录>/scripts/run.py" doctor`。启动器依次查找技能旁的 `runtime-root.txt` 指向的便携包、仓库自带运行时、`CODEX_HOME/toolkits/lumio-frame`、旧版 `CODEX_HOME/toolkits/yua-motion`、`CODEX_HOME/toolkits/zipzi-live-art`，最后使用启动它的解释器。`CODEX_HOME` 默认是 `~/.codex`。没有系统 Python 时，直接使用上述位置的 `runtime/python/python.exe` 启动脚本。
 2. 读取 JSON 中的 `python` 作为自定义制作脚本的解释器。`ready` 列出已实测的工具，`errors` 是逐项异常。任一项失败返回 1，其他可用项仍可执行。PSD 只要求 psd，工程只要求 rig，渲染需 render，视频复核用 video，导出并复核需要两者。检测不启动编辑器或 Chrome。
-3. 若缺少所需依赖且用户允许安装，Windows x64 上用 `python -B -X utf8 "<技能目录>/scripts/run.py" setup`。它按[锁定清单](../scripts/upstream-lock.json) 下载校验嵌入式 Python 和制作库，安装到 `CODEX_HOME/toolkits/yua-motion/runtime`，不覆盖已有目录，不写 MCP 配置。无需单独安装 SDK、FFmpeg 或全局 Python 包。没有可启动的 Python 时，直接用 PowerShell 执行 `& "<技能目录>/scripts/setup.ps1"`。该脚本先校验官方嵌入版 Python，再执行相同的 setup。完成后使用返回的 python 路径启动 run.py。再次运行只检查已有独立运行时。
-4. 只有执行在线拆图时才需要 Chrome DevTools MCP。优先用当前会话已有的服务，按 [Flow 操作步骤](flow-mcp.md) 验证。离线引擎与 Chrome、编辑器连接互相独立。
+3. 若缺少所需依赖且用户允许安装，Windows x64 上用 `python -B -X utf8 "<技能目录>/scripts/run.py" setup`。它按[锁定清单](../scripts/upstream-lock.json) 下载校验嵌入式 Python 和制作库，安装到 `CODEX_HOME/toolkits/lumio-frame/runtime`，不覆盖已有目录，不写 MCP 配置。无需单独安装 SDK、FFmpeg 或全局 Python 包。没有可启动的 Python 时，直接用 PowerShell 执行 `& "<技能目录>/scripts/setup.ps1"`。该脚本先校验官方嵌入版 Python，再执行相同的 setup。完成后使用返回的 python 路径启动 run.py。再次运行只检查已有独立运行时。
+4. [Muse 直控 Flow](muse-flow.md) 需要浏览器和 Gemini 对话，只有备用路线需要 Gemini Agent。直接通过 MCP 在线拆图时需要 Chrome DevTools MCP。优先用当前会话已有的服务，按 [Flow 操作步骤](flow-mcp.md) 验证。离线引擎与 Chrome、编辑器连接互相独立。
 
-网络较慢或多次安装时，可把当前进程的 `YUAMOTION_CACHE` 设为单独的可写绝对目录。安装器会保存校验通过的上游归档，重试时按文件名复用并重新验哈希。发现不匹配时停止，核对后换用空缓存目录。不要将缓存打入分发包。
+网络较慢或多次安装时，可把当前进程的 `LUMIOFRAME_CACHE` 设为单独的可写绝对目录。安装器会保存校验通过的上游归档，重试时按文件名复用并重新验哈希。发现不匹配时停止，核对后换用空缓存目录。不要将缓存打入分发包。
 
 ## 只安装或更新技能
 
-打开源码目录后，在仓库根目录运行 `python -B -X utf8 toolkit.py install-skill`。仅复制技能与许可，保留配置及已有的 runtime-root.txt。已解压便携包也可用 `& ./bootstrap/python/python.exe -B -X utf8 ./toolkit.py install-skill`。从 GitHub 直接安装时只需仓库的 yua-motion 子目录，无需根目录脚本。
+打开源码目录后，在仓库根目录运行 `python -B -X utf8 toolkit.py install-skill`。仅复制技能与许可，保留配置及已有的 runtime-root.txt。已解压便携包也可用 `& ./bootstrap/python/python.exe -B -X utf8 ./toolkit.py install-skill`。从 GitHub 直接安装时只需仓库的 lumio-frame 子目录，无需根目录脚本。
 
 ## 可选的 Windows x64 便携包
 
@@ -39,7 +39,7 @@ if (!(Test-Path -LiteralPath './runtime/python/python.exe')) {
 
 ## 便携包完整检查
 
-在已安装技能目录读取 `runtime-root.txt` 获取本机工具包根目录。若直接使用解压版，根目录就是 `yua-motion` 的上一级。以下 PowerShell 示例在工具包根目录运行。
+在已安装技能目录读取 `runtime-root.txt` 获取本机工具包根目录。若直接使用解压版，根目录就是 `lumio-frame` 的上一级。以下 PowerShell 示例在工具包根目录运行。
 
 ```powershell
 $py = './runtime/python/python.exe'

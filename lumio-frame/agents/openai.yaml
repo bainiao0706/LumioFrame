@@ -1,0 +1,4 @@
+interface:
+  display_name: "LumioFrame 流光帧 · 动态立绘与壁纸"
+  short_description: "从立绘、PSD 或 Zipzi 工程直接制作动态立绘，支持局部返修和循环导出"
+  default_prompt: "用 $lumio-frame 把当前素材做成动态立绘，保留原构图，加上呼吸、眨眼和发梢轻摆，另存可编辑的 Zipzi 工程和循环预览。"

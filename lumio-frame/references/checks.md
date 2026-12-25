@@ -3,7 +3,7 @@
 从当前 SKILL.md 所在目录定位 `scripts/run.py`。它只负责选择[运行环境](environment.md)并调用对应脚本，保留当前工作目录、参数和退出码。已有工程和 PSD 在原目录读取，工程在临时副本中打开。以下示例适用于 PowerShell，按实际情况替换技能路径和素材名。
 
 ```powershell
-$run = 'D:/YuaMotion/yua-motion/scripts/run.py'
+$run = 'D:/LumioFrame/lumio-frame/scripts/run.py'
 $py = 'python'
 $out = 'D:/MyArt'
 & $py -B -X utf8 $run psd "$out/character.psd"

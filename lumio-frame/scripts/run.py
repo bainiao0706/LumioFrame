@@ -10,7 +10,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parent
 SKILL = SCRIPTS.parent
 HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").resolve()
-LOCAL = HOME / "toolkits/yua-motion"
+LOCAL = HOME / "toolkits/lumio-frame"
 TOOLS = {
     "psd": "inspect_psd.py",
     "motion": "motion_lab.py",
@@ -31,7 +31,7 @@ def interpreter():
             roots.append(root)
     if (SKILL.parent / "toolkit.py").is_file():
         roots.append(SKILL.parent)
-    roots.extend((LOCAL, HOME / "toolkits/zipzi-live-art"))
+    roots.extend((LOCAL, HOME / "toolkits/yua-motion", HOME / "toolkits/zipzi-live-art"))
     for root in roots:
         exe = root / "runtime/python/python.exe"
         if exe.is_file():
@@ -121,6 +121,8 @@ def main():
 
             python = LOCAL / "runtime/python/python.exe"
             if not python.is_file():
+                python = HOME / "toolkits/yua-motion/runtime/python/python.exe"
+            if not python.is_file():
                 python = install_local(LOCAL)
         else:
             python = interpreter()
@@ -134,4 +136,4 @@ if __name__ == "__main__":
     try:
         sys.exit(doctor() if sys.argv[1:] == ["_probe"] else main())
     except (OSError, RuntimeError, ValueError) as error:
-        sys.exit(f"YuaMotion: {error}")
+        sys.exit(f"LumioFrame: {error}")
