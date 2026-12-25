@@ -28,7 +28,7 @@ Muse 通过电脑或浏览器界面操作服务。Gemini 普通对话接收图�
 Windows PowerShell 示例。已有源码时直接在仓库根目录运行，从设置 $run 开始。使用 Python 3.11 或更高版本，以下命令以 3.12 为例。
 
 ~~~powershell
-git clone https://github.com/bainiao0706/YuaMotion.git LumioFrame
+git clone https://github.com/bainiao0706/LumioFrame.git LumioFrame
 Set-Location LumioFrame
 $run = (Resolve-Path .\lumio-frame\scripts\run.py).Path
 py -3.12 -B -X utf8 $run doctor

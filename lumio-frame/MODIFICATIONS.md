@@ -2,7 +2,7 @@
 
 LumioFrame 是 [YukiRinne/YuaMotion](https://github.com/YukiRinne/YuaMotion) 的独立派生版本。感谢 YukiRinne 和 YuaMotion 贡献者提供 Zipzi 制作、运行时部署、网格分析、动作返修及循环检测的基础实现。
 
-**本版修改者** 为 [bainiao0706](https://github.com/bainiao0706)，使用 Codex 辅助开发。修改日期为 2026-12-25。基线为 [9a5d9bc](https://github.com/YukiRinne/YuaMotion/commit/9a5d9bc42a556143319cea11796a24f7378bc747)。本版发布于 [bainiao0706/YuaMotion](https://github.com/bainiao0706/YuaMotion)。路径均相对于仓库根目录，独立技能包可省略 lumio-frame/ 前缀。
+**本版修改者** 为 [bainiao0706](https://github.com/bainiao0706)，使用 Codex 辅助开发。修改日期为 2026-12-25。基线为 [9a5d9bc](https://github.com/YukiRinne/YuaMotion/commit/9a5d9bc42a556143319cea11796a24f7378bc747)。本版发布于 [bainiao0706/LumioFrame](https://github.com/bainiao0706/LumioFrame)。路径均相对于仓库根目录，独立技能包可省略 lumio-frame/ 前缀。
 
 ## 本版变更
 
@@ -39,6 +39,14 @@ LumioFrame 是 [YukiRinne/YuaMotion](https://github.com/YukiRinne/YuaMotion) 的
 | 启动Zipzi.cmd、安装工作流.cmd、环境检测.cmd | 各文件的项目名称 | 更新 Windows 入口提示 |
 | lumio-frame/references/animation.md、lumio-frame/references/flow-mcp.md | 仅目录迁移 | 原文不变 |
 | lumio-frame/scripts/check_loop.py、inspect_psd.py、inspect_rig.py、reference.py、render_loop.py、upstream-lock.json（均在同目录） | 仅目录迁移 | 保留上游检测、渲染实现和依赖锁定值 |
+
+## 仓库改名
+
+bainiao0706 于 2026-12-25 基于 d39ac1e 将 GitHub 仓库更名为 LumioFrame，保留上游来源和原许可。
+
+- README.md 的“安装和环境自检”更新克隆地址。
+- LICENSE 的“项目”字段指向更名后的仓库。
+- lumio-frame/MODIFICATIONS.md 的派生声明更新发布地址，并增加本节记录。
 
 ## 后续二次修改模板
 
