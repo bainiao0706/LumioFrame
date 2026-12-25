@@ -1,6 +1,6 @@
 # LumioFrame
 
-在 Meta Muse 中，默认由 Muse 操作 Google Flow，Gemini 分析原画、编写提示词和审图，Gemini Agent 代操作仅作备用。先读 [技能](lumio-frame/SKILL.md) 和 [派发流程](lumio-frame/references/muse-flow.md)。
+在 Meta Muse 中先读 [技能](lumio-frame/SKILL.md) 和 [完整制作流程](lumio-frame/references/muse-director.md)。一张图或一句目标即可开工，Muse 自己判断、执行、验证，按授权使用 Gemini 和 Google Flow。无明确要求时不向用户索要提示词。
 
 在此仓库或解压目录中收到动态立绘、拆图、参考片动作、Zipzi 工程或循环导出请求时，直接读取 [LumioFrame 技能](lumio-frame/SKILL.md)，按当前对话和用户指定素材执行。脚本和参考文件从本目录的 `lumio-frame/` 解析。即使本会话未安装技能，也可从这里开始。只在用户要求交接时准备交接说明。
 

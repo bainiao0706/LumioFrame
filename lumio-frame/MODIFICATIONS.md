@@ -48,6 +48,28 @@ bainiao0706 于 2026-12-25 基于 d39ac1e 将 GitHub 仓库更名为 LumioFrame�
 - LICENSE 的“项目”字段指向更名后的仓库。
 - lumio-frame/MODIFICATIONS.md 的派生声明更新发布地址，并增加本节记录。
 
+## 从目标到交付的场景流程
+
+bainiao0706 于 2026-12-25 基于 3faeaa2a36520d9d7ca4699d3410069a2b79d89b 使用 Codex 辅助开发。以下路径相对于仓库根目录。
+
+| 文件 | 具体位置与操作 | 目的及行为影响 |
+|---|---|---|
+| AGENTS.md | 首段改为整图或文字目标入口 | Muse 先看素材，按需调用在线服务 |
+| README.md | 新增“只给一张图也能开始”，更新起点及测试命令 | 区分本地执行与网页操作 |
+| lumio-frame/SKILL.md | description、Muse 的首选入口 | 增加自动规划和按需生图路径 |
+| lumio-frame/agents/openai.yaml | short_description | 更新技能发现提示 |
+| lumio-frame/references/muse-director.md | 整文件新增 | 规定视觉询问、四类图片任务、预算、验收、循环及故障恢复 |
+| lumio-frame/references/muse-flow.md | 引言后的入口分流 | 兼容旧单件任务，避免新场景重复准备 |
+| lumio-frame/scripts/muse_scene.py | 整文件新增，ask、validate、run | 整图或纯文字询问，校验动作范围并分配各件额度 |
+| lumio-frame/scripts/muse_flow.py | prepare、read、gemini_request、dispatch、collect、check_scene、run | 支持无图、分件审图、解码、额度复核、抗重复返修和异常记录检查 |
+| lumio-frame/scripts/wallpaper.py | 整文件新增，geometry、build、main | 编译局部运动与透明眼睑差分，生成原生工程及可验证视频 |
+| lumio-frame/scripts/render_loop.py | render、main | 可选 --loop-quality 提高编码接缝质量，保持旧命令默认行为 |
+| lumio-frame/scripts/run.py | TOOLS | 增加 scene、flow、wallpaper 三个运行时入口 |
+| tools/build_release.py | FILES | 发布时纳入新脚本、文档和测试 |
+| tests/test_scene.py | 整文件新增，SceneTests | 离线模拟、错误路径及原生渲染回归 |
+| lumio-frame/MODIFICATIONS.md | 本节 | 记录上述变更与基线 |
+
+
 ## 后续二次修改模板
 
 保留以上历史，每次在下面追加。每个修改文件单列一行，重命名时同时写出原路径和新路径。用可定位的符号或章节，行号应对应所写版本。

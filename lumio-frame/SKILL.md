@@ -1,9 +1,13 @@
 ---
 name: lumio-frame
-description: 在 Meta Muse 或 Codex 中直接制作或返修动态立绘、循环壁纸和参考片动作。从立绘拆图、分层 PSD 或已有 Zipzi 工程接续，完成骨骼网格、物理、循环检查和导出。支持按需用 Google Flow 拆图。
+description: 在 Meta Muse 或 Codex 中直接制作或返修动态立绘、循环壁纸和参考片动作。从立绘拆图、分层 PSD 或已有 Zipzi 工程接续，完成骨骼网格、物理、循环检查和导出。支持零提示词壁纸、Gemini 视觉规划、Google Flow 文生图、拆件、补底图和表情差分。
 ---
 
 # LumioFrame · 流光帧
+
+## Muse 的首选入口
+
+一张图加“做动态壁纸”、一句创意或“我不给提示词”都足以开始。先读 [从一句话到交付](references/muse-director.md)，由 Muse 执行 scene → 按需 flow → wallpaper。先检查本地条件，按授权向 Gemini 询问画面证据和可行方案，再由 Muse 核实并决定是否需要生成。未授权外发就本地观察，按同一结构自拟方案。用户明确要求 Flow 生图时保留这一目标。用户只要图片时在图片验收后停止。已给 PSD、旧工程或参考视频时优先走下方对应入口，不要强制转成单张图。
 
 ## 从当前对话开工
 

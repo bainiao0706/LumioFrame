@@ -9,17 +9,35 @@
 
 [首次运行](#首次运行) · [拆图与审图](#拆图与审图) · [动作微调](#动作微调) · [导出与验收](#导出与验收) · [二次开发](#二次开发)
 
+## 只给一张图也能开始
+
+把本仓库的 [技能文件夹](https://github.com/bainiao0706/LumioFrame/tree/main/lumio-frame) 提供给能访问本地文件的 Muse。先读 [SKILL.md](lumio-frame/SKILL.md) 和 [Muse 完整操作手册](lumio-frame/references/muse-director.md)。使用者说目标即可，工作流中的 JSON、脚本、提示词和验收表由 Muse 处理。
+
+> 把这张图做成能循环的壁纸，构图和气氛按原图，动作你决定。先在本地做，交付 MP4 和可编辑工程。
+
+> 请 Gemini 分析我附的原画。若必须补画，先告诉我具体缺口和 Flow 的报价。不要把可以本地完成的动作交给生图。
+
+> 用 Google Flow 画一张雨后电车站的竖屏夜景，画面留白给时钟。让 Gemini 帮你写提示词、审图。先查价格，不要扣费。
+
+| 入口 | Muse 的责任 | 可核查产物 |
+|---|---|---|
+| run.py scene | 读图、规划固定区和运动区、决定生图必要性、分配预算 | scene.json、plan.json，按需生成 allocation.json |
+| run.py flow | 操作真实页面、复查项目与报价、登记原件和对照审图 | 每轮派发记录、原尺寸下载件、回执与审图结论 |
+| run.py wallpaper | 用确认过的区域构造 Zipzi 参数网格、检查翻转、渲染并解码 | LumioLoop.zipzi、geometry.json、可选 LumioLoop.mp4 |
+
+完整开发示例见[分支选择、JSON 字段、具体提示词与故障恢复](lumio-frame/references/muse-director.md)。此流程通过 Muse 的电脑操作能力连接 Gemini 与 Flow，命令行只执行本地部分。无浏览器权限时可继续本地制作。
+
 ## 选择工作起点
 
 | 已有素材 | 从哪里开始 | 判定依据 |
 |---|---|---|
-| 单张立绘 | 先按动作拆分运动部件，再做一件试样 | 遮挡区有底图，部件可按原坐标叠回 |
+| 单张立绘 | 先圈定固定区与软区，有遮挡缺口才试做一件 | 遮挡区有底图，部件可按原坐标叠回 |
 | 分层 PSD | 本地检查图层、蒙版和重叠率 | 默认表情唯一，关节旋转时不露底 |
 | Zipzi 工程 | 读取动作 ID 和网格清单，再按帧诊断 | 对照基准检查极限姿态、接缝和受保护区域 |
 | 参考视频 | 从固定机位片段估计关键点轨迹 | 骨长、肘部拟合和腕部可达性合理 |
 | 成片 MP4 | 解码单周期视频，比较帧数和接缝 | 时基正确，画面有预期运动，连续播放无跳变 |
 
-Muse 通过电脑或浏览器界面操作服务。Gemini 普通对话接收图片，输出分析、提示词与审图意见。Python 脚本维护本地记录和执行几何、视频检查。**仅运行脚本不会自动登录、发送图片、点击生成或把原画一键绑定成工程。** 制作骨骼、网格和物理约束需要按具体素材在 Zipzi 编辑器或 SDK 中完成，参见[绑定与动画指南](lumio-frame/references/animation.md)。
+Muse 通过电脑或浏览器界面操作服务。Gemini 普通对话接收图片，输出分析、提示词与审图意见。Python 脚本维护本地记录和执行几何、视频检查。**脚本不会自动登录、发送图片或点击生成。** 已有运动区域方案时可直接生成局部形变工程。 制作骨骼、网格和物理约束需要按具体素材在 Zipzi 编辑器或 SDK 中完成，参见[绑定与动画指南](lumio-frame/references/animation.md)。
 
 ## 首次运行
 
@@ -177,6 +195,7 @@ reference 的 ROI 为像素坐标“左、上、宽、高”，render 的 ROI �
 py -3.12 -B -X utf8 -m unittest discover -s tests -v
 $envInfo = py -3.12 -B -X utf8 $run doctor | ConvertFrom-Json
 & $envInfo.python -B -X utf8 tests/test_runtime.py -v
+& $envInfo.python -B -X utf8 tests/test_scene.py -v
 py -3.12 -B -X utf8 tools/build_portable.py --skill-only
 ~~~
 

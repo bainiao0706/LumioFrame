@@ -90,6 +90,11 @@ def render(s, clip, args, out):
         "+faststart",
         str(out),
     ]
+    # Preserve high-frequency edge detail across the last-to-first boundary.
+    if getattr(args, "loop_quality", False) and n >= 24:
+        command[command.index("-crf")+1] = "9"
+        zones = f"0,3,q=2/4,9,q=5/{n-10},{n-5},q=5/{n-4},{n-1},q=2"
+        command[-1:-1] = ["-x264-params", f"zones={zones}"]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as enc:
         try:
             for i in range(0, n, 2):
@@ -128,6 +133,7 @@ def main():
     p.add_argument(
         "--roi", type=float, nargs=4, metavar=("LEFT", "BOTTOM", "RIGHT", "TOP")
     )
+    p.add_argument("--loop-quality", action="store_true", help="Use higher quality at loop boundaries")
     args = p.parse_args()
     if args.output.exists() or args.output.suffix.lower() != ".mp4":
         p.error("Supply a new .mp4 path")

@@ -2,6 +2,8 @@
 
 Muse 持有本地原画、任务记录和下载件。默认由 Muse 操作浏览器中的 Google Flow，使用 Gemini 普通对话做视觉分析、提示词和复审。只有选用备用路线时，Gemini Agent 才接管某一轮的 Flow 操作。脚本记录状态、生成对话内容和核算预算，界面操作由 Muse 完成。无需 API 密钥。
 
+首次接收整图或文字目标时先走[完整制作流程](muse-director.md)。scene allocate 已生成 flow-01 等子任务，直接用 run.py flow status 继续，跳过下方单件 prepare 和 analysis。纯文本任务没有附件，清空无关参考，审图只附下载件。独立旧任务继续按下文执行。
+
 ## 先检查，不上传
 
 让 Muse 读取本文件和 [拆图规则](separation.md)。核对原画版本、尺寸、目标动作、已有图层与进度。已有合格图层就跳过生成。用 Muse 的浏览器或电脑操作能力打开 [Google Flow](https://flow.google.com/)，核对指定项目、图片模式、可选模型、画幅、x1 和页面消耗。能用 Chrome DevTools MCP 时也可用它。确认 Gemini 对话可附图。只读预检到此结束。

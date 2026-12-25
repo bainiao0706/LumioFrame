@@ -12,6 +12,9 @@ SKILL = SCRIPTS.parent
 HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").resolve()
 LOCAL = HOME / "toolkits/lumio-frame"
 TOOLS = {
+    "scene": "muse_scene.py",
+    "flow": "muse_flow.py",
+    "wallpaper": "wallpaper.py",
     "psd": "inspect_psd.py",
     "motion": "motion_lab.py",
     "reference": "reference.py",
